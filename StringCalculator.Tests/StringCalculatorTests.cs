@@ -95,4 +95,23 @@ public class StringCalculatorTests
         var exception = Assert.Throws<ArgumentException>(() => calculator.Add(input));
         Assert.Equal(expectedMessage, exception.Message);
     }
+
+    [Theory]
+    [InlineData("2,1001", 2)]
+    [InlineData("1000,2", 1002)]
+    [InlineData("1001,2", 2)]
+    [InlineData("5,10,1500", 15)]
+    [InlineData("999,1000,1001", 1999)]
+    [InlineData("2000,3000,5", 5)]
+    public void Add_NumbersGreaterThan1000_AreIgnored(string input, int expected)
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add(input);
+
+        // Assert
+        Assert.Equal(expected, result);
+    }
 }
