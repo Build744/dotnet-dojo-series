@@ -1,8 +1,21 @@
 ﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4e9f8a56_002D2111_002D4f3c_002Da950_002Db6b0d320c37b/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Test1" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AStringSplitOptions_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002Econfig_003FJetBrains_003FRider2025_002E2_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003Ff4d6e67f9bdc427da9b3df2f9f8e1c25c7e00_003F7b_003F7b38e23a_003FStringSplitOptions_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=4e9f8a56_002D2111_002D4f3c_002Da950_002Db6b0d320c37b/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Test1" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
   &lt;TestAncestor&gt;
     &lt;TestId&gt;xUnit::FDC74785-E5B0-41C5-85AB-208C92464742::net8.0::StringCalculator.Tests.StringCalculatorTests.Add_EmptyString_ReturnsZero&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::FDC74785-E5B0-41C5-85AB-208C92464742::net8.0::StringCalculator.Tests.StringCalculatorTests.Add_SingleNumber_ReturnsTheNumber&lt;/TestId&gt;
     &lt;TestId&gt;xUnit::FDC74785-E5B0-41C5-85AB-208C92464742::net8.0::StringCalculator.Tests.StringCalculatorTests.Add_TwoNumbers_ReturnsSum&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingIsOn="True" ContinuousTestingMode="3" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::FDC74785-E5B0-41C5-85AB-208C92464742::net8.0::StringCalculator.Tests.StringCalculatorTests.Add_EmptyString_ReturnsZero&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::FDC74785-E5B0-41C5-85AB-208C92464742::net8.0::StringCalculator.Tests.StringCalculatorTests.Add_SingleNumber_ReturnsTheNumber&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::FDC74785-E5B0-41C5-85AB-208C92464742::net8.0::StringCalculator.Tests.StringCalculatorTests.Add_TwoNumbers_ReturnsSum&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a4ba59a6_002D77b8_002D42dc_002Db839_002D102b5366e2ff/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Add_MultipleNumbers_ReturnsSum" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::FDC74785-E5B0-41C5-85AB-208C92464742::net8.0::StringCalculator.Tests.StringCalculatorTests&lt;/TestId&gt;
   &lt;/TestAncestor&gt;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

@@ -63,4 +63,21 @@ public class StringCalculatorTests
         // Assert
         Assert.Equal(expected, result);
     }
+
+    [Theory]
+    [InlineData("1\n2,3", 6)]
+    [InlineData("1\n2\n3", 6)]
+    [InlineData("10,20\n30", 60)]
+    [InlineData("5\n5\n5,5", 20)]
+    public void Add_NumbersWithNewLineAndComma_ReturnsSum(string input, int expected)
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+        
+        // Act
+        var result = calculator.Add(input);
+        
+        // Assert
+        Assert.Equal(expected, result);
+    }
 }

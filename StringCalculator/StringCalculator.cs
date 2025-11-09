@@ -3,14 +3,14 @@ namespace StringCalculator;
 public class StringCalculator
 {
     private readonly int _defaultValue;
-    private readonly char _defaultDelimiter;
     private readonly NumberParser _parser;
+    private readonly Tokenizer _tokenizer;
 
     public StringCalculator()
     {
         _defaultValue = 0;
-        _defaultDelimiter = ',';
         _parser = new NumberParser();
+        _tokenizer = new Tokenizer([',', '\n']);
     }
 
     public int Add(string numbers)
@@ -20,12 +20,7 @@ public class StringCalculator
             return GetDefaultValue();
         }
 
-        if (ContainsDelimiter(numbers))
-        {
-            return SumNumbers(numbers);
-        }
-        
-        return ParseSingleNumber(numbers);
+        return _tokenizer.ContainsDelimiter(numbers) ? SumNumbers(numbers) : ParseSingleNumber(numbers);
     }
 
     private static bool IsEmptyInput(string input)
@@ -38,23 +33,13 @@ public class StringCalculator
         return _defaultValue;
     }
 
-    private bool ContainsDelimiter(string input)
-    {
-        return input.Contains(_defaultDelimiter);
-    }
-
     private int SumNumbers(string numbers)
     {
-        var parts = SplitByDelimiter(numbers);
-        var parsedNumbers = _parser.ParseMultiple(parts);
+        var tokens = _tokenizer.Tokenize(numbers);
+        var parsedNumbers = _parser.ParseMultiple(tokens);
         return CalculateSum(parsedNumbers);
     }
-
-    private string[] SplitByDelimiter(string numbers)
-    {
-        return numbers.Split(_defaultDelimiter);
-    }
-
+    
     private static int CalculateSum(int[] numbers)
     {
         return numbers.Sum();
