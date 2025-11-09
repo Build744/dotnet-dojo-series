@@ -4,7 +4,10 @@ public class StringCalculator
 {
     public int Add(string numbers)
     {
-        // Implementation goes here
+        if (string.IsNullOrWhiteSpace(numbers))
+        {
+            return 0;
+        }
         return 1;
     }
 }
