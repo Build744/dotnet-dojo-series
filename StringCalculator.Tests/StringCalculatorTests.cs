@@ -7,10 +7,10 @@ public class StringCalculatorTests
     {
         // Arrange
         var calculator = new StringCalculator();
-        
+
         // Act
         var result = calculator.Add("");
-        
+
         // Assert
         Assert.Equal(0, result);
     }
@@ -23,10 +23,10 @@ public class StringCalculatorTests
     {
         // Arrange
         var calculator = new StringCalculator();
-        
+
         // Act
         var result = calculator.Add(input);
-        
+
         // Assert
         Assert.Equal(expected, result);
     }
@@ -39,10 +39,10 @@ public class StringCalculatorTests
     {
         // Arrange
         var calculator = new StringCalculator();
-        
+
         // Act
         var result = calculator.Add(input);
-        
+
         // Assert
         Assert.Equal(expected, result);
     }
@@ -56,10 +56,10 @@ public class StringCalculatorTests
     {
         // Arrange
         var calculator = new StringCalculator();
-        
+
         // Act
         var result = calculator.Add(input);
-        
+
         // Assert
         Assert.Equal(expected, result);
     }
@@ -73,11 +73,26 @@ public class StringCalculatorTests
     {
         // Arrange
         var calculator = new StringCalculator();
-        
+
         // Act
         var result = calculator.Add(input);
-        
+
         // Assert
         Assert.Equal(expected, result);
+    }
+
+    [Theory]
+    [InlineData("-1", "Negatives not allowed: -1")]
+    [InlineData("-1,2", "Negatives not allowed: -1")]
+    [InlineData("1,-2,-3", "Negatives not allowed: -2, -3")]
+    [InlineData("-5,-10,-15", "Negatives not allowed: -5, -10, -15")]
+    public void Add_NegativeNumbers_ThrowsArgumentException(string input, string expectedMessage)
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act & Assert
+        var exception = Assert.Throws<ArgumentException>(() => calculator.Add(input));
+        Assert.Equal(expectedMessage, exception.Message);
     }
 }
