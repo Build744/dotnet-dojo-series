@@ -4,11 +4,13 @@ public class StringCalculator
 {
     private readonly int _defaultValue;
     private readonly char _defaultDelimiter;
+    private readonly NumberParser _parser;
 
     public StringCalculator()
     {
         _defaultValue = 0;
         _defaultDelimiter = ',';
+        _parser = new NumberParser();
     }
 
     public int Add(string numbers)
@@ -18,7 +20,7 @@ public class StringCalculator
             return GetDefaultValue();
         }
 
-        if (numbers.Contains(_defaultDelimiter))
+        if (ContainsDelimiter(numbers))
         {
             return SumNumbers(numbers);
         }
@@ -36,14 +38,30 @@ public class StringCalculator
         return _defaultValue;
     }
 
-    private int SumNumbers(string numbers)
+    private bool ContainsDelimiter(string input)
     {
-        var parts = numbers.Split(_defaultDelimiter);
-        return parts.Sum(part => ParseSingleNumber(part));
+        return input.Contains(_defaultDelimiter);
     }
 
-    private static int ParseSingleNumber(string number)
+    private int SumNumbers(string numbers)
     {
-        return int.Parse(number);
+        var parts = SplitByDelimiter(numbers);
+        var parsedNumbers = _parser.ParseMultiple(parts);
+        return CalculateSum(parsedNumbers);
+    }
+
+    private string[] SplitByDelimiter(string numbers)
+    {
+        return numbers.Split(_defaultDelimiter);
+    }
+
+    private static int CalculateSum(int[] numbers)
+    {
+        return numbers.Sum();
+    }
+
+    private int ParseSingleNumber(string number)
+    {
+        return _parser.Parse(number);
     }
 }

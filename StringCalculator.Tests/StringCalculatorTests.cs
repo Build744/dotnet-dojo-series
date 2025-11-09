@@ -46,4 +46,21 @@ public class StringCalculatorTests
         // Assert
         Assert.Equal(expected, result);
     }
+
+    [Theory]
+    [InlineData("1,2,3,4,5", 15)]
+    [InlineData("10,20,30", 60)]
+    [InlineData("1,1,1,1,1,1,1,1,1,1", 10)]
+    [InlineData("100,200,300,400", 1000)]
+    public void Add_MultipleNumbers_ReturnsSum(string input, int expected)
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+        
+        // Act
+        var result = calculator.Add(input);
+        
+        // Assert
+        Assert.Equal(expected, result);
+    }
 }
