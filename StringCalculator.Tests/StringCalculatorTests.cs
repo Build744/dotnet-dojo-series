@@ -30,4 +30,20 @@ public class StringCalculatorTests
         // Assert
         Assert.Equal(expected, result);
     }
+
+    [Theory]
+    [InlineData("1,2", 3)]
+    [InlineData("5,10", 15)]
+    [InlineData("20,22", 42)]
+    public void Add_TwoNumbers_ReturnsSum(string input, int expected)
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+        
+        // Act
+        var result = calculator.Add(input);
+        
+        // Assert
+        Assert.Equal(expected, result);
+    }
 }
