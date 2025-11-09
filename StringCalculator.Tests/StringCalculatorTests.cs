@@ -114,4 +114,58 @@ public class StringCalculatorTests
         // Assert
         Assert.Equal(expected, result);
     }
+
+    [Theory]
+    [InlineData("//;\n1;2", 3)]
+    [InlineData("//|\n1|2|3", 6)]
+    [InlineData("//:\n5:10:15", 30)]
+    [InlineData("//.\n100.200.300", 600)]
+    [InlineData("//#\n1#2#3#4#5", 15)]
+    public void Add_CustomDelimiter_ReturnsSum(string input, int expected)
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add(input);
+
+        // Assert
+        Assert.Equal(expected, result);
+    }
+
+    [Theory]
+    [InlineData("//;\n1;1001", 1)]
+    [InlineData("//|\n5|2000|10", 15)]
+    [InlineData("//:\n999:1000:1001", 1999)]
+    public void Add_CustomDelimiterWithLargeNumbers_IgnoresNumbersGreaterThan1000(
+        string input,
+        int expected
+    )
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add(input);
+
+        // Assert
+        Assert.Equal(expected, result);
+    }
+
+    [Theory]
+    [InlineData("//|\n-1|2", "Negatives not allowed: -1")]
+    [InlineData("//;\n-5;-10;2", "Negatives not allowed: -5, -10")]
+    [InlineData("//#\n1#-2#-3", "Negatives not allowed: -2, -3")]
+    public void Add_CustomDelimiterWithNegatives_ThrowsArgumentException(
+        string input,
+        string expectedMessage
+    )
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act & Assert
+        var exception = Assert.Throws<ArgumentException>(() => calculator.Add(input));
+        Assert.Equal(expectedMessage, exception.Message);
+    }
 }

@@ -9,11 +9,16 @@ public class Tokenizer
         _delimiters = delimiters ?? throw new ArgumentNullException(nameof(delimiters));
     }
 
+    /// <summary>
+    /// Checks if the input string contains any of the configured delimiters.
+    /// </summary>
+    /// <param name="input">The string to check</param>
+    /// <returns>True if at least one delimiter is found, false otherwise</returns>
     public bool ContainsDelimiter(string input)
     {
         return !string.IsNullOrWhiteSpace(input) && _delimiters.Any(input.Contains);
     }
-    
+
     /// <summary>
     /// Splits a string into tokens using the configured delimiters.
     /// Empty entries are automatically removed from the result.
@@ -22,12 +27,8 @@ public class Tokenizer
     /// <returns>An array of tokens (non-empty strings)</returns>
     public string[] Tokenize(string input)
     {
-        if (string.IsNullOrWhiteSpace(input))
-        {
-            return Array.Empty<string>();
-        }
-
-        return input.Split(_delimiters, StringSplitOptions.RemoveEmptyEntries);
+        return string.IsNullOrWhiteSpace(input)
+            ? []
+            : input.Split(_delimiters, StringSplitOptions.RemoveEmptyEntries);
     }
 }
-
